@@ -33,7 +33,7 @@ flowchart TD
     G --> H[Optuna Tuning\nLR: C=2.0, L2]
     H --> I[Calibration\nSigmoid LR, Isotonic LGBM]
     I --> J[Threshold Optimization\n0.49 ≈ 0.50]
-    I --> K[DistilBERT + LoRA\nF1=0.8909]
+    I --> K[DistilBERT + LoRA\nval F1=0.8909, test F1=0.8796]
     J --> L[Test Evaluation\nBootstrap CIs + McNemar]
     K --> L
     L --> M[SHAP Explainability\nGlobal + Local]
