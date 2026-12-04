@@ -56,7 +56,7 @@ flowchart TD
 
 ## Key Findings
 
-- **Linear separability**: LR with TF-IDF bigrams matches DistilBERT (F1=0.8948 vs 0.8796), confirming sentiment in this dataset is linearly separable in bigram space.
+- **Linear separability**: LR with TF-IDF bigrams outperforms DistilBERT (F1=0.8948 vs 0.8796, McNemar p < 0.001), suggesting sentiment in this dataset is largely linearly separable in bigram space.
 - **Hyperparameter tuning**: Optuna found C=2.0 (vs default 1.0) for +0.0012 F1, minimal gain. LGBM tuning produced worse results with only 8 trials (insufficient for 7-dimensional search space).
 - **Calibration matters**: McNemar's test shows LR default and LR calibrated make identical predictions (p=0.54). The champion wins on probability quality (Brier 0.0789 vs 0.0884), critical for confidence-based routing.
 - **BERT truncation impact**: 41.4% of reviews truncated at max_length=256 tokens.
